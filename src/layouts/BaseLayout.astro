@@ -1,0 +1,212 @@
+---
+import { PROVIDERS, CLIENTS } from '../data/providers';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title = '2027机场推荐|科学上网与专线机场客观评测与选型控制台 - 机场罗盘15家IEPL专线评测',
+  description = '2027年专业科学上网机场推荐与选型控制台：深度实测全库15家主流IEPL/IPLC专线机场与42档套餐明细，提供晚高峰可用率与延迟基准、六维场景榜单、实时预算测算器、VLESS/Trojan协议解析、ChatGPT/Claude与Netflix原生解锁核验及全平台客户端配置指南，助你高效避坑。',
+  keywords = '2027机场推荐,科学上网,翻墙梯子,IEPL专线机场,IPLC机场,VLESS机场,Trojan机场,Clash Verge Rev,Shadowrocket',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = Astro.url.href;
+---
+
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / 社交分享 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="机场罗盘" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+    <meta name="theme-color" content="#F5F5F7" />
+    <style is:global>
+      :root {
+        --bg-canvas: #F5F5F7;
+        --bg-card: #FFFFFF;
+        --border-hairline: #E5E5EA;
+        --text-primary: #1D1D1F;
+        --text-secondary: #424245;
+        --text-muted: #86868B;
+        --accent-blue: #0071E3;
+        --accent-green: #10B981;
+      }
+
+      html, body {
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* 极克制的环境阴影 */
+      .apple-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E5E5EA;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.02);
+      }
+
+      /* 隐藏滚动条但保留横向滚动能力 */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col selection:bg-[#0071E3]/15 selection:text-[#0071E3]">
+    <slot />
+
+    <!-- 全站统一内链页脚：消除孤页，锁死站内权重流转 -->
+    <footer class="mt-16 border-t border-[#E5E5EA] bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-[12px]">
+          <div class="space-y-2">
+            <div class="font-semibold text-[#1D1D1F]">机场罗盘</div>
+            <p class="text-[#86868B] leading-relaxed">
+              客观评测与选型控制台（全库 15 家 / 42 档实时基准），提供晚高峰可用率实测、专线协议解析与零基础配置教程。
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-semibold text-[#1D1D1F]">核心频道</div>
+            <ul class="space-y-1.5 text-[#424245]">
+              <li><a href="/" class="hover:text-[#0071E3]">评测控制台首页</a></li>
+              <li><a href="/wiki" class="hover:text-[#0071E3]">干货百科全库 (18篇)</a></li>
+              <li><a href="/clients" class="hover:text-[#0071E3]">客户端矩阵 (6款)</a></li>
+              <li><a href="/troubleshooting" class="hover:text-[#0071E3]">精准排障手册 (16项)</a></li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-semibold text-[#1D1D1F]">主流客户端教程</div>
+            <ul class="grid grid-cols-2 gap-1.5 text-[#424245]">
+              {CLIENTS.map((c) => (
+                <li><a href={`/clients/${c.id}`} class="hover:text-[#0071E3]">{c.name}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-semibold text-[#1D1D1F]">全库 15 家评测档案</div>
+            <ul class="grid grid-cols-3 gap-x-2 gap-y-1.5 text-[#424245]">
+              {PROVIDERS.map((p) => (
+                <li><a href={`/providers/${p.id}`} class="hover:text-[#0071E3] truncate block">{p.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-[#E5E5EA] flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#86868B]">
+          <div>© 2027 机场罗盘 · 全站内链闭环</div>
+          <div class="flex items-center gap-4">
+            <a href="/#hero-calculator" class="hover:text-[#1D1D1F]">预算测算</a>
+            <a href="/#provider-matrix" class="hover:text-[#1D1D1F]">15家总表</a>
+            <a href="/#tier-wall" class="hover:text-[#1D1D1F]">梯队评级</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 全局原生 Toast 提示容器 -->
+    <div
+      id="global-toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 ease-out"
+    >
+      <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#1D1D1F] text-white text-xs font-medium shadow-lg border border-white/10">
+        <span class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
+        <span id="global-toast-text">已复制到剪贴板</span>
+      </div>
+    </div>
+
+    <!-- 纯原生剪贴板与全局快捷键脚本 -->
+    <script is:inline>
+      (function () {
+        let toastTimer = null;
+        const toastEl = document.getElementById('global-toast');
+        const toastTextEl = document.getElementById('global-toast-text');
+
+        function showToast(message) {
+          if (!toastEl || !toastTextEl) return;
+          toastTextEl.textContent = message;
+          toastEl.classList.remove('opacity-0', 'translate-y-2');
+          toastEl.classList.add('opacity-100', 'translate-y-0');
+
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove('opacity-100', 'translate-y-0');
+            toastEl.classList.add('opacity-0', 'translate-y-2');
+          }, 2200);
+        }
+
+        // 事件委托：处理所有带 data-copy-code 的按钮
+        document.addEventListener('click', async (e) => {
+          const btn = e.target.closest('[data-copy-code]');
+          if (!btn) return;
+          const code = btn.getAttribute('data-copy-code');
+          if (!code) return;
+
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(code);
+            } else {
+              const input = document.createElement('input');
+              input.value = code;
+              document.body.appendChild(input);
+              input.select();
+              document.execCommand('copy');
+              document.body.removeChild(input);
+            }
+            showToast(`优惠码 ${code} 已复制`);
+          } catch {
+            showToast(`请手动复制优惠码：${code}`);
+          }
+        });
+
+        // 全局暴露给其他内联脚本使用
+        window.__showToast = showToast;
+      })();
+    </script>
+  </body>
+</html>

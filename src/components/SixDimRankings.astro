@@ -1,0 +1,56 @@
+---
+import { SIX_DIM_RANKINGS } from '../data/providers';
+---
+
+<section id="six-dim-rankings" class="py-10 scroll-mt-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+    <div>
+      <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+        6 维场景 Top 5 迷你榜单
+      </h2>
+      <p class="mt-1 text-[13px] text-[#86868B]">
+        按晚高峰稳定性、边际成本、AI 纯净度、4K 流媒体、游戏延迟与不限时维度独立排行
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {SIX_DIM_RANKINGS.map((dim) => (
+        <div class="apple-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15px] font-semibold text-[#1D1D1F]">{dim.title}</h3>
+              <span class="text-[11px] font-medium text-[#86868B]">{dim.metricLabel}</span>
+            </div>
+            <p class="mt-1 text-[12px] text-[#86868B]">{dim.subtitle}</p>
+
+            <ul class="mt-4 divide-y divide-[#E5E5EA]">
+              {dim.items.map((item) => (
+                <li class="py-2.5 flex items-center justify-between gap-3 text-[13px]">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span
+                      class:list={[
+                        'w-5 h-5 rounded-md text-[11px] font-semibold flex items-center justify-center shrink-0 tabular-nums',
+                        item.rank === 1
+                          ? 'bg-[#0071E3] text-white'
+                          : 'bg-[#F5F5F7] text-[#424245]',
+                      ]}
+                    >
+                      {item.rank}
+                    </span>
+                    <a href={`/providers/${item.providerId}`} class="font-medium text-[#1D1D1F] hover:text-[#0071E3] truncate transition-colors">{item.name}</a>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#F5F5F7] text-[#86868B]">
+                      {item.tier}
+                    </span>
+                    <span class="font-semibold text-[#1D1D1F] tabular-nums">{item.metricValue}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

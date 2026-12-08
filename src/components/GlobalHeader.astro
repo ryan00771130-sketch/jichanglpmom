@@ -1,0 +1,200 @@
+---
+const navLinks = [
+  { label: '评测总览', href: '/#hero-calculator', active: true },
+  { label: '全库基准', href: '/#provider-matrix' },
+  { label: '多维榜单', href: '/#six-dim-rankings' },
+  { label: '参数矩阵', href: '/#top-six' },
+  { label: '场景专题', href: '/#topics-clients' },
+  { label: '梯队评级', href: '/#tier-wall' },
+];
+
+const wikiDropdown = [
+  { label: '机场评测合集 (15家)', href: '/reviews', desc: '全库 15 家深度评测与多维对比' },
+  { label: '干货百科 (18篇)', href: '/wiki', desc: '协议原理与防坑指南' },
+  { label: '客户端矩阵 (6款)', href: '/clients', desc: '全平台客户端下载与配置' },
+  { label: '排障手册', href: '/troubleshooting', desc: '订阅失败与断流排查' },
+];
+---
+
+<header class="sticky top-0 z-40 h-14 bg-white/85 backdrop-blur-md border-b border-[#E5E5EA]">
+  <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+    <!-- 左侧：极简几何徽标 + 站点名 -->
+    <a href="/" class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink group">
+      <svg class="w-6 h-6 shrink-0 text-[#1D1D1F] transition-transform duration-200 group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="5" class="stroke-[#1D1D1F]" />
+        <path d="M8 15L12 8L16 15" class="stroke-[#0071E3]" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="12" cy="15" r="1.2" class="fill-[#1D1D1F] stroke-none" />
+      </svg>
+      <span class="text-[14px] sm:text-[15px] font-semibold tracking-tight text-[#1D1D1F] truncate">机场罗盘</span>
+    </a>
+
+    <!-- 中部：7 个核心频道（桌面端） -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label="主导航">
+      {navLinks.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors',
+            item.active
+              ? 'text-[#0071E3] bg-[#0071E3]/8'
+              : 'text-[#424245] hover:text-[#1D1D1F] hover:bg-[#F5F5F7]',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+
+      <!-- 技术百科下拉菜单 -->
+      <div class="relative group">
+        <button
+          type="button"
+          class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[13px] font-medium text-[#424245] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors"
+          aria-haspopup="true"
+        >
+          <span>知识库</span>
+          <svg class="w-3.5 h-3.5 text-[#86868B] transition-transform duration-150 group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </button>
+
+        <div class="absolute left-0 top-full pt-1.5 w-60 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-150 z-50">
+          <div class="bg-white rounded-xl border border-[#E5E5EA] shadow-lg p-1.5">
+            {wikiDropdown.map((sub) => (
+              <a
+                href={sub.href}
+                class="block px-3 py-2 rounded-lg hover:bg-[#F5F5F7] transition-colors"
+              >
+                <div class="text-[13px] font-medium text-[#1D1D1F]">{sub.label}</div>
+                <div class="text-[11px] text-[#86868B] mt-0.5">{sub.desc}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 右侧：带 / 快捷键提示的极简搜索框 + 移动端菜单按钮 -->
+    <div class="flex items-center gap-2.5">
+      <div class="relative hidden sm:block w-52 md:w-60">
+        <svg class="w-3.5 h-3.5 text-[#86868B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+        </svg>
+        <input
+          id="global-search-input"
+          type="search"
+          placeholder="搜索机场、协议、优惠码..."
+          class="w-full h-8 pl-8 pr-8 rounded-lg bg-[#F5F5F7] border border-transparent focus:border-[#0071E3] focus:bg-white text-[12px] text-[#1D1D1F] placeholder-[#86868B] outline-none transition-all"
+        />
+        <kbd class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-[#86868B] bg-white border border-[#E5E5EA] rounded pointer-events-none">
+          /
+        </kbd>
+      </div>
+
+      <!-- 移动端汉堡按钮 -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="lg:hidden p-2 rounded-lg text-[#424245] hover:bg-[#F5F5F7] transition-colors"
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端抽屉菜单 -->
+  <div
+    id="mobile-drawer"
+    class="lg:hidden hidden fixed inset-x-0 top-14 bottom-0 bg-white/95 backdrop-blur-md border-t border-[#E5E5EA] z-50 overflow-y-auto"
+  >
+    <div class="p-4 space-y-4">
+      <div class="relative">
+        <input
+          id="mobile-search-input"
+          type="search"
+          placeholder="搜索机场、协议或优惠码..."
+          class="w-full h-10 pl-3.5 pr-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] text-[13px] text-[#1D1D1F] placeholder-[#86868B] outline-none focus:border-[#0071E3]"
+        />
+      </div>
+
+      <div class="space-y-1">
+        {navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-[14px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="pt-2 border-t border-[#E5E5EA]">
+        <div class="px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#86868B]">
+          技术百科与工具
+        </div>
+        <div class="space-y-1 mt-1">
+          {wikiDropdown.map((sub) => (
+            <a
+              href={sub.href}
+              class="mobile-nav-link block px-3.5 py-2.5 rounded-xl hover:bg-[#F5F5F7]"
+            >
+              <div class="text-[14px] font-medium text-[#1D1D1F]">{sub.label}</div>
+              <div class="text-[12px] text-[#86868B]">{sub.desc}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    const searchInput = document.getElementById('global-search-input');
+    const mobileSearchInput = document.getElementById('mobile-search-input');
+
+    // 移动端抽屉开关
+    if (toggleBtn && drawer) {
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden', !isHidden);
+        toggleBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      drawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          drawer.classList.add('hidden');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // 快捷键 `/` 聚焦搜索框
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        searchInput?.focus();
+      }
+    });
+
+    // 搜索联动：输入关键词自动滚动并过滤 20 家总表
+    function handleSearch(val) {
+      const query = val.trim().toLowerCase();
+      window.dispatchEvent(new CustomEvent('provider-search', { detail: { query } }));
+      if (query.length > 0) {
+        const matrixEl = document.getElementById('provider-matrix');
+        if (matrixEl && window.scrollY < matrixEl.offsetTop - 200) {
+          matrixEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    searchInput?.addEventListener('input', (e) => handleSearch(e.target.value));
+    mobileSearchInput?.addEventListener('input', (e) => handleSearch(e.target.value));
+  })();
+</script>

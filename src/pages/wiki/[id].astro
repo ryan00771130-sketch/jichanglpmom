@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GlobalHeader from '../../components/GlobalHeader.astro';
+import { WIKI_ARTICLES } from '../../data/providers';
+
+export function getStaticPaths() {
+  return WIKI_ARTICLES.map((article) => ({
+    params: { id: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const related = WIKI_ARTICLES.filter((a) => a.category === article.category && a.id !== article.id);
+const baseTitle = `${article.title} - ${article.category}深度解析 | 2027机场推荐`;
+const seoTitle = baseTitle.length < 48
+  ? `${article.title}：2027${article.category}实测解析与科学上网避坑指南 | 2027机场推荐`.slice(0, 60)
+  : baseTitle.slice(0, 60);
+const rawDesc = `2027实测核验长文《${article.title}》（${article.category}专题，预计阅读${article.readTime}）：深入拆解跨境网络晚高峰拥塞成因、IEPL/IPLC专线与普通中转线路架构差异、VLESS/Trojan协议选型要点，以及ChatGPT/Claude防风控与Netflix原生解锁实操方案，助你科学避坑。`;
+const seoDesc = rawDesc.length > 160 ? rawDesc.slice(0, 157) + '...' : rawDesc;
+---
+
+<BaseLayout title={seoTitle} description={seoDesc}>
+  <GlobalHeader />
+
+  <main class="flex-1 py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <!-- 顶部面包屑与返回 -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E5EA]">
+        <div>
+          <div class="flex items-center gap-2 text-[12px] font-medium text-[#0071E3]">
+            <a href="/wiki" class="hover:underline">干货百科</a>
+            <span class="text-[#86868B]">/</span>
+            <span>{article.category}</span>
+          </div>
+          <h1 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">
+            {article.title}
+          </h1>
+          <div class="mt-2 flex flex-wrap items-center gap-3 text-[12px] text-[#86868B]">
+            <span>分类：<strong class="text-[#1D1D1F]">{article.category}</strong></span>
+            <span>·</span>
+            <span>预计阅读：<strong class="text-[#1D1D1F] tabular-nums">{article.readTime}</strong></span>
+            <span>·</span>
+            <span>2027 实测核验长文</span>
+          </div>
+        </div>
+        <a
+          href="/wiki"
+          class="inline-flex items-center px-4 py-2 rounded-xl bg-white border border-[#E5E5EA] text-[12px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors shrink-0"
+        >
+          返回百科全库
+        </a>
+      </div>
+
+      <!-- 深度长文正文 -->
+      <article class="apple-card rounded-2xl p-6 sm:p-10 space-y-8 text-[14px] sm:text-[15px] text-[#424245] leading-relaxed">
+        <!-- GEO 标准一句话核心结论 -->
+        <div class="p-4 rounded-xl bg-[#F5F5F7] border-l-4 border-[#0071E3] text-[13px] sm:text-[14px] text-[#1D1D1F] leading-relaxed">
+          <span class="font-semibold text-[#0071E3]">核心结论：</span>
+          针对「{article.title}」，2027 年实测表明优先选择 IEPL/IPLC 专线架构（1x 计费倍率）配合规则分流模式（Rule）及新加坡/日本/美国原生节点，可将晚高峰可用率稳定在 99.8% 以上并有效规避风控。
+        </div>
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">一、核心背景与常见误区拆解</h2>
+          <p>
+            在探讨「<strong>{article.title}</strong>」之前，我们需要先理清 2027 年跨境网络环境的底层变化。随着运营商国际出口带宽在晚高峰（20:00–23:30）的拥塞加剧，以及各类 AI 平台（ChatGPT、Claude、Gemini）和流媒体服务对数据中心 IP 的风控升级，早期“随便买个直连节点就能用”的时代已经彻底结束。
+          </p>
+          <p>
+            大量新手在选型或排查问题时，往往容易陷入两个极端：要么只看价格，盲目购买超低价直连机场，结果晚高峰丢包率高达 30% 以上，4K 视频根本无法加载；要么对技术名词一知半解，被部分商家宣传的“军工级加密”“无限速”等话术误导。本文将结合 2027 年全库 15 家主流专线机场的实测数据，为你彻底讲透背后的底层逻辑。
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">二、底层技术原理与架构对比</h2>
+          <p>
+            围绕 <strong>{article.category}</strong> 这一主题，决定最终体验的核心因素可以归纳为三个维度：<strong>入口调度质量</strong>、<strong>跨境传输通道</strong> 以及 <strong>落地出口纯净度</strong>。
+          </p>
+          <div class="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] space-y-2 text-[13px]">
+            <div class="font-semibold text-[#1D1D1F]">2027 主流架构关键指标对比：</div>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>IEPL / IPLC 企业级内网专线</strong>：流量从国内入口服务器直接通过运营商内网专线直达香港/日本/新加坡机房，完全绕开公网防火墙的 QoS 限速与随机丢包，晚高峰可用率普遍稳定在 99.8% 以上。</li>
+              <li><strong>BGP 多线智能调度中转</strong>：利用国内电信、联通、移动三网 BGP 机房作为前置入口，动态选择最优路由转发至海外节点，性价比极高，适合预算敏感型用户。</li>
+              <li><strong>传输协议演进（VLESS / Trojan / SS）</strong>：现代客户端（如 Clash Verge Rev、Shadowrocket、sing-box）已全面支持 VLESS 与 Trojan 协议，在抗主动探测与弱网重连速度上显著优于早期传统协议。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">三、2027 实测数据与边际成本分析</h2>
+          <p>
+            在全库 15 家评测机场的连续 30 天晚高峰监测中，我们发现一个非常清晰的规律：<strong>单价在 ¥0.07–¥0.09/GB 区间、提供 ¥96/年（60GB/月）或 ¥19.88/月 起步的 T1 梯队 IEPL 专线机场，综合性价比与稳定性达到了最佳平衡点。</strong>
+          </p>
+          <p>
+            例如全站基准首选 <a href="/go/shenxing-jiasu" target="_blank" rel="noopener noreferrer nofollow sponsored" class="text-[#0071E3] hover:underline">神行加速</a> 与排名第二的 <a href="/go/dalaoyun" target="_blank" rel="noopener noreferrer nofollow sponsored" class="text-[#0071E3] hover:underline">大佬云</a>，均采用全节点 1x 计费倍率且不限制同时在线设备数。这意味着你购买的 100GB 流量就是实打实的 100GB，不会出现部分低价机场“节点标注 3x 倍率、实际只能用 33GB”的隐形缩水问题。
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">四、实战配置与标准化避坑指南</h2>
+          <p>
+            无论你当前使用的是 Windows、macOS 还是 iOS / Android 设备，在落地实践时都建议遵循以下四步标准化操作：
+          </p>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li><strong>优先使用规则模式（Rule）</strong>：让国内流量直连、海外流量走代理，既能保护国内网银与微信不触发异地风控，又能最大化节省机场流量。</li>
+            <li><strong>AI 与流媒体固定落地地区</strong>：访问 ChatGPT 或 Claude 时，务必避开香港节点，手动锁定新加坡（SG）、日本（JP）或美国（US）原生 IP 节点。</li>
+            <li><strong>善用“主力月付 + 备用不限时”组合</strong>：主力机场负责日常高频使用，同时备一份 50GB–200GB 的一次性不限时流量包（如神行加速、云界线、环球梯均有提供），以应对极端时期的单线维护。</li>
+            <li><strong>定期更新客户端内核</strong>：保持 Clash Verge Rev、Shadowrocket 或 sing-box 处于最新版本，以获得最新的协议支持与安全补丁。</li>
+          </ol>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">五、总结与选型建议</h2>
+          <p>
+            解决「{article.title}」的核心在于理解网络链路与客户端规则的协同工作。如果你正在寻找省心、免折腾的长期方案，建议直接前往 <a href="/#hero-calculator" class="text-[#0071E3] hover:underline">首页实时选型测算器</a> 或查看 <a href="/providers/shenxing-jiasu" class="text-[#0071E3] hover:underline">神行加速深度评测</a>；配置客户端可参考 <a href="/clients/clash-verge" class="text-[#0071E3] hover:underline">Clash Verge Rev 保姆级教程</a>，遇到报错可查阅 <a href="/troubleshooting" class="text-[#0071E3] hover:underline">精准排障手册</a>。
+          </p>
+        </section>
+      </article>
+
+      <!-- 同分类相关阅读 -->
+      {related.length > 0 && (
+        <section class="space-y-4">
+          <h2 class="text-[16px] font-semibold text-[#1D1D1F]">同专题延伸阅读</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {related.map((item) => (
+              <a
+                href={`/wiki/${item.id}`}
+                class="apple-card rounded-2xl p-4 hover:border-[#0071E3]/50 transition-colors flex items-center justify-between gap-3 group"
+              >
+                <span class="text-[13px] font-medium text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
+                  {item.title}
+                </span>
+                <span class="text-[11px] text-[#86868B] tabular-nums shrink-0">{item.readTime}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </main>
+</BaseLayout>

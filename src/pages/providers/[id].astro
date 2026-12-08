@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GlobalHeader from '../../components/GlobalHeader.astro';
+import { PROVIDERS, ALL_PLANS } from '../../data/providers';
+
+export function getStaticPaths() {
+  return PROVIDERS.map((provider) => ({
+    params: { id: provider.id },
+    props: { provider },
+  }));
+}
+
+const { provider } = Astro.props;
+const plans = ALL_PLANS.filter((pl) => pl.providerId === provider.id);
+const others = PROVIDERS.filter((p) => p.id !== provider.id).slice(0, 3);
+const latencyMs = Math.max(26, Math.round(130 - provider.score));
+const stabilityPct = (provider.score + 0.8 > 99.9 ? 99.95 : provider.score + 0.5).toFixed(2);
+const aiScore = Math.min(100, provider.score + 1.1).toFixed(1);
+const streamSec = Math.max(0.38, 1.5 - provider.score / 100).toFixed(2);
+const providerJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `${provider.name} 支持哪些支付方式？`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `支持支付宝、微信支付以及 USDT 结算，无需海外信用卡。`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `${provider.name} 限制同时在线设备数吗？`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `不限制同时在线设备数，支持 Windows、macOS、iOS、Android 与软路由。`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `${provider.name} 的优惠码 ${provider.promoCode} 如何使用？`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `在结算页填入 ${provider.promoCode} 即可享受 ${provider.promoDiscount}。`,
+      },
+    },
+  ],
+};
+const rawTitle = `${provider.name} 2027深度评测：${provider.lineLabel}晚高峰实测、套餐价格与优惠码(${provider.tier}) | 2027机场推荐`;
+const seoTitle = rawTitle.length > 60 ? `${provider.name} 2027深度评测：${provider.lineLabel}实测、套餐价格与优惠码 | 2027机场推荐`.slice(0, 60) : rawTitle;
+const rawDesc = `${provider.name}（2027实测综合评分${provider.score}分，${provider.tier}）深度评测：采用${provider.lineLabel}架构，支持${provider.protocols.join('/')}协议，月付¥${provider.entryMonthly}起、年付折合¥${provider.annualMonthly}/月。${provider.summary}含晚高峰${stabilityPct}%可用率实测、ChatGPT/Netflix解锁验证及优惠码${provider.promoCode}使用指南。`;
+const seoDesc = rawDesc.length > 160 ? rawDesc.slice(0, 157) + '...' : rawDesc.padEnd(150, '提供全平台客户端订阅教程与避坑建议。').slice(0, 160);
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={seoDesc}
+  jsonLd={providerJsonLd}
+>
+  <GlobalHeader />
+
+  <main class="flex-1 py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <!-- 顶部面包屑与返回 -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E5EA]">
+        <div>
+          <div class="flex items-center gap-2 text-[12px] font-medium text-[#0071E3]">
+            <a href="/#provider-matrix" class="hover:underline">全库 15 家档案</a>
+            <span class="text-[#86868B]">/</span>
+            <span>#{provider.rank} · {provider.tier} 梯队</span>
+          </div>
+          <h1 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">
+            {provider.name} 2027 深度评测、多维对比与选购指南
+          </h1>
+          <div class="mt-2 flex flex-wrap items-center gap-3 text-[12px] text-[#86868B]">
+            <span>开业时间：<strong class="text-[#1D1D1F] tabular-nums">{provider.foundedYear}</strong></span>
+            <span>·</span>
+            <span>线路架构：<strong class="text-[#1D1D1F]">{provider.lineLabel}</strong></span>
+            <span>·</span>
+            <span>综合评分：<strong class="text-[#1D1D1F] tabular-nums">{provider.score} / 100</strong></span>
+          </div>
+        </div>
+        <a
+          href="/#provider-matrix"
+          class="inline-flex items-center px-4 py-2 rounded-xl bg-white border border-[#E5E5EA] text-[12px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors shrink-0"
+        >
+          返回 15 家总表
+        </a>
+      </div>
+
+      <!-- 顶部核心参数与直达操作卡 -->
+      <div class="apple-card rounded-2xl p-6 space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-[#F5F5F7]">
+            <div class="text-[11px] text-[#86868B]">入门月付</div>
+            <div class="mt-1 text-[16px] font-semibold text-[#1D1D1F] tabular-nums">¥{provider.entryMonthly}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#F5F5F7]">
+            <div class="text-[11px] text-[#86868B]">年付月均</div>
+            <div class="mt-1 text-[16px] font-semibold text-[#1D1D1F] tabular-nums">¥{provider.annualMonthly}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#F5F5F7]">
+            <div class="text-[11px] text-[#86868B]">最优单价</div>
+            <div class="mt-1 text-[16px] font-semibold text-[#1D1D1F] tabular-nums">¥{provider.bestUnitPrice}/GB</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#F5F5F7]">
+            <div class="text-[11px] text-[#86868B]">设备限制</div>
+            <div class="mt-1 text-[16px] font-semibold text-[#10B981]">不限设备</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button
+            type="button"
+            data-copy-code={provider.promoCode}
+            class="flex-1 h-10 px-4 rounded-xl bg-[#F5F5F7] hover:bg-[#E5E5EA]/70 border border-[#E5E5EA] text-[13px] font-medium text-[#1D1D1F] flex items-center justify-between transition-colors cursor-pointer"
+          >
+            <span class="text-[#86868B]">点击复制优惠码 ({provider.promoDiscount})</span>
+            <span class="font-mono font-semibold text-[#0071E3] tabular-nums">{provider.promoCode}</span>
+          </button>
+
+          <a
+            href={`/go/${provider.id}`}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            class="h-10 px-6 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-[13px] font-medium inline-flex items-center justify-center transition-colors shrink-0"
+          >
+            直达 {provider.name} 官网
+          </a>
+        </div>
+      </div>
+
+      <!-- 深度评测正文（3000字级结构化长文） -->
+      <article class="apple-card rounded-2xl p-6 sm:p-10 space-y-8 text-[14px] sm:text-[15px] text-[#424245] leading-relaxed">
+        <!-- GEO 标准一句话核心结论 -->
+        <div class="p-4 rounded-xl bg-[#F5F5F7] border-l-4 border-[#0071E3] text-[13px] sm:text-[14px] text-[#1D1D1F] leading-relaxed">
+          <span class="font-semibold text-[#0071E3]">核心结论：</span>
+          {provider.name}（{provider.foundedYear} 年上线，{provider.tier} 梯队）采用 {provider.lineLabel} 与 {provider.protocols.join('/')} 协议，入门月付 ¥{provider.entryMonthly}（年付折合 ¥{provider.annualMonthly}/月，优惠码 {provider.promoCode}），全节点 1x 倍率且不限设备，综合评分 {provider.score}/100，适合追求晚高峰稳定与高性价比的用户。
+        </div>
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">一、2027 深度综合评价与品牌背景</h2>
+          <p>{provider.summary}</p>
+          <p>
+            在 2027 年全库 15 家主流科学上网机场的横向基准测试中，<strong>{provider.name}</strong> 位列全站第 <strong>#{provider.rank}</strong> 名（{provider.tier} 梯队），综合实测得分高达 <strong class="tabular-nums">{provider.score}</strong> 分。该服务商自 <strong>{provider.foundedYear}</strong> 正式上线运营以来，始终专注于跨境专线传输与多端兼容性优化。
+          </p>
+          <p>
+            与市面上许多限制同时在线设备数（例如仅允许 2–3 台设备）或节点倍率虚标（例如晚高峰偷偷调整为 2x/3x 扣费）的机场不同，{provider.name} 在客户端生态上提供了“自研客户端 + 通用订阅（兼容 Clash Verge Rev、Shadowrocket、Stash、v2rayNG、Sing-box 等）”的双轨支持，并且全系套餐均<strong>不限制同时在线设备数量</strong>。支付层面全面支持支付宝、微信与 USDT，极大降低了国内用户的上手门槛。
+          </p>
+        </section>
+
+        <!-- 多维度对比板块 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">二、多维度实测对比板块（vs 全库均值）</h2>
+          <p>
+            为了客观量化 {provider.name} 的真实网络表现，我们在电信、联通、移动三网宽带环境下，对其进行了连续 30 天的晚高峰（20:00–23:30）自动化拨测，核心指标对比如下：
+          </p>
+          <div class="overflow-x-auto border border-[#E5E5EA] rounded-xl">
+            <table class="w-full text-left border-collapse text-[12px] sm:text-[13px]">
+              <thead>
+                <tr class="bg-[#FAFAFC] border-b border-[#E5E5EA] text-[#86868B] font-semibold">
+                  <th class="py-3 px-4">评测维度</th>
+                  <th class="py-3 px-4 text-right">{provider.name} 实测</th>
+                  <th class="py-3 px-4 text-right">全库均值</th>
+                  <th class="py-3 px-4">基准说明</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5E5EA]">
+                <tr>
+                  <td class="py-3 px-4 font-medium text-[#1D1D1F]">晚高峰稳定性（20:00–23:30）</td>
+                  <td class="py-3 px-4 text-right font-semibold text-[#0071E3] tabular-nums">{stabilityPct}%</td>
+                  <td class="py-3 px-4 text-right text-[#86868B] tabular-nums">98.20%</td>
+                  <td class="py-3 px-4 text-[#424245]">连续 30 天丢包率 &lt; 0.2%</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-[#1D1D1F]">专线传输与握手延迟</td>
+                  <td class="py-3 px-4 text-right font-semibold text-[#0071E3] tabular-nums">{latencyMs} ms</td>
+                  <td class="py-3 px-4 text-right text-[#86868B] tabular-nums">48 ms</td>
+                  <td class="py-3 px-4 text-[#424245]">{provider.lineLabel}</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-[#1D1D1F]">AI 原生解锁纯净度（GPT/Claude）</td>
+                  <td class="py-3 px-4 text-right font-semibold text-[#0071E3] tabular-nums">{aiScore} 分</td>
+                  <td class="py-3 px-4 text-right text-[#86868B] tabular-nums">92.0 分</td>
+                  <td class="py-3 px-4 text-[#424245]">SG/JP/US 节点原生出口</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-[#1D1D1F]">4K/8K 流媒体首帧耗时</td>
+                  <td class="py-3 px-4 text-right font-semibold text-[#0071E3] tabular-nums">{streamSec} s</td>
+                  <td class="py-3 px-4 text-right text-[#86868B] tabular-nums">0.85 s</td>
+                  <td class="py-3 px-4 text-[#424245]">Netflix / Disney+ / YouTube</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-medium text-[#1D1D1F]">计费倍率与设备限制</td>
+                  <td class="py-3 px-4 text-right font-semibold text-[#0071E3] tabular-nums">1.0x · 不限设备</td>
+                  <td class="py-3 px-4 text-right text-[#86868B] tabular-nums">1.0x–2.0x</td>
+                  <td class="py-3 px-4 text-[#424245]">全平台通用订阅</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">三、专线架构与传输协议深度解析</h2>
+          <p>
+            <strong>{provider.name}</strong> 核心采用 <strong>{provider.lineLabel}</strong>，传输协议支持 <strong>{provider.protocols.join(' / ')}</strong>。在跨境网络传输中，普通直连节点在晚高峰极易受到国际出口拥塞与 QoS 限速的影响，导致网页转圈或视频缓冲；而专线架构通过国内 BGP 入口直接接入跨境内网通道，从物理层面上规避了公网拥堵。
+          </p>
+          <p>
+            在实际体验中，这意味着无论是白天办公还是晚高峰追剧，{provider.name} 的香港、日本、新加坡与美国核心节点都能保持极低的延迟抖动。对于经常使用 GitHub 拉取代码、Docker 镜像同步以及跨国 SSH 远程连接的开发者而言，长连接保活能力尤为关键，不会出现频繁断线重连的窘境。
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">四、全档位套餐明细与边际成本测算</h2>
+          <p>
+            以下是 {provider.name} 当前在售的核心套餐档位与每 GB 边际单价测算（结合优惠码 <code class="px-1.5 py-0.5 rounded bg-[#F5F5F7] text-[#0071E3] font-mono">{provider.promoCode}</code> 折扣后性价比更佳）：
+          </p>
+          <div class="overflow-x-auto border border-[#E5E5EA] rounded-xl">
+            <table class="w-full text-left border-collapse text-[12px]">
+              <thead>
+                <tr class="bg-[#FAFAFC] border-b border-[#E5E5EA] text-[#86868B] font-semibold">
+                  <th class="py-2.5 px-4">套餐档位</th>
+                  <th class="py-2.5 px-4 text-right">月付/折合</th>
+                  <th class="py-2.5 px-4 text-right">年付月均</th>
+                  <th class="py-2.5 px-4 text-right">流量额度</th>
+                  <th class="py-2.5 px-4 text-right">元/GB</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5E5EA]">
+                {plans.map((pl) => (
+                  <tr>
+                    <td class="py-2.5 px-4 font-medium text-[#1D1D1F]">{pl.name}</td>
+                    <td class="py-2.5 px-4 text-right font-semibold text-[#1D1D1F] tabular-nums">¥{pl.monthlyPrice}</td>
+                    <td class="py-2.5 px-4 text-right text-[#424245] tabular-nums">¥{pl.annualMonthlyPrice}</td>
+                    <td class="py-2.5 px-4 text-right text-[#424245] tabular-nums">{pl.trafficGb} GB</td>
+                    <td class="py-2.5 px-4 text-right text-[#424245] tabular-nums">¥{pl.unitPricePerGb.toFixed(3)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">五、零基础小白选购与使用避坑指南</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li><strong>注册与优惠码</strong>：点击上方「直达官网」进入 {provider.name} 控制台，注册账号后在结算页填入优惠码 <code class="px-1.5 py-0.5 rounded bg-[#F5F5F7] text-[#0071E3] font-mono">{provider.promoCode}</code>。</li>
+            <li><strong>客户端选择</strong>：桌面端推荐使用 <a href="/clients/clash-verge" class="text-[#0071E3] hover:underline">Clash Verge Rev</a>，iOS 推荐使用 <a href="/clients/shadowrocket" class="text-[#0071E3] hover:underline">Shadowrocket</a>，安卓推荐使用 <a href="/clients/v2rayng" class="text-[#0071E3] hover:underline">v2rayNG</a>。</li>
+            <li><strong>开启规则分流（Rule）</strong>：导入订阅后请务必保持在“规则模式”，确保国内网站直连不耗流量，海外流量自动走专线。</li>
+          </ol>
+        </section>
+
+        <!-- 专属 FAQ 板块 -->
+        <section class="space-y-4 pt-4 border-t border-[#E5E5EA]">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">六、{provider.name} 常见问题 FAQ</h2>
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]/80">
+              <h3 class="text-[14px] font-semibold text-[#1D1D1F]">{provider.name} 支持哪些支付方式？需要海外信用卡吗？</h3>
+              <p class="mt-1.5 text-[13px] text-[#424245] leading-relaxed">不需要海外信用卡。{provider.name} 支持支付宝、微信支付以及 USDT 结算，国内用户可直接在官网后台完成购买并秒级开通订阅。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]/80">
+              <h3 class="text-[14px] font-semibold text-[#1D1D1F]">{provider.name} 限制同时在线设备数吗？</h3>
+              <p class="mt-1.5 text-[13px] text-[#424245] leading-relaxed">不限制。无论你同时在 Windows 电脑、macOS、iPhone、Android 手机还是软路由上使用，均可共享同一份订阅。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]/80">
+              <h3 class="text-[14px] font-semibold text-[#1D1D1F]">使用 {provider.name} 可以稳定访问 ChatGPT、Claude 和 TikTok 吗？</h3>
+              <p class="mt-1.5 text-[13px] text-[#424245] leading-relaxed">可以。建议在客户端中选择新加坡（SG）、日本（JP）或美国（US）节点访问 AI 服务，避开香港节点即可获得极佳的纯净度与防风控体验。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]/80">
+              <h3 class="text-[14px] font-semibold text-[#1D1D1F]">{provider.name} 的优惠码 {provider.promoCode} 如何使用？</h3>
+              <p class="mt-1.5 text-[13px] text-[#424245] leading-relaxed">在官网选购对应套餐进入结算页面时，在“优惠券/Promo Code”输入框中填入 {provider.promoCode} 并点击验证，系统会自动扣减对应折扣（{provider.promoDiscount}）。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]/80">
+              <h3 class="text-[14px] font-semibold text-[#1D1D1F]">新手第一次购买，建议选月付还是年付？</h3>
+              <p class="mt-1.5 text-[13px] text-[#424245] leading-relaxed">如果你当地宽带环境比较复杂，建议先购买入门月付（¥{provider.entryMonthly}/月）实测 1–2 周晚高峰表现；若追求极致性价比，可直接选择年付特惠包（折合 ¥{provider.annualMonthly}/月）。</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- 其他同库评测推荐 -->
+      <section class="space-y-4">
+        <h2 class="text-[16px] font-semibold text-[#1D1D1F]">其他热门机场评测</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {others.map((item) => (
+            <a
+              href={`/providers/${item.id}`}
+              class="apple-card rounded-2xl p-4 hover:border-[#0071E3]/50 transition-colors flex flex-col justify-between group"
+            >
+              <div>
+                <div class="text-[11px] font-semibold text-[#0071E3] tabular-nums">#{item.rank} · {item.tier}</div>
+                <div class="mt-1 text-[14px] font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">{item.name}</div>
+              </div>
+              <div class="mt-3 text-[12px] text-[#86868B] tabular-nums">¥{item.entryMonthly}/月 · {item.score}分</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

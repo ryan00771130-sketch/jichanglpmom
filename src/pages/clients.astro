@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GlobalHeader from '../components/GlobalHeader.astro';
+import { CLIENTS } from '../data/providers';
+---
+
+<BaseLayout
+  title="2027全平台科学上网客户端矩阵(6款) - Clash/小火箭/sing-box官方下载与配置指南"
+  description="汇总2027年Windows、macOS、iOS、Android与Linux全平台6款主流代理客户端官方下载地址与保姆级配置指南，覆盖Clash Verge Rev、Shadowrocket小火箭、Stash、FlClash、v2rayN与sing-box，支持全库15家机场通用订阅一键导入与分流优化。"
+>
+  <GlobalHeader />
+
+  <main class="flex-1 py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E5EA]">
+        <div>
+          <div class="text-[12px] font-medium text-[#0071E3]">全平台客户端下载与配置</div>
+          <h1 class="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">
+            客户端矩阵 (6 款主流内核)
+          </h1>
+          <p class="mt-2 text-[14px] text-[#424245]">
+            覆盖 Windows、macOS、iOS、Android 与 Linux 全平台，全库 15 家机场均支持通用订阅一键导入。
+          </p>
+        </div>
+        <a
+          href="/"
+          class="inline-flex items-center px-4 py-2 rounded-xl bg-white border border-[#E5E5EA] text-[12px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors shrink-0"
+        >
+          返回控制台首页
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {CLIENTS.map((client) => (
+          <article class="apple-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-[17px] font-semibold text-[#1D1D1F]">{client.name}</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#0071E3]/10 text-[#0071E3] text-[11px] font-medium">
+                  {client.badge}
+                </span>
+              </div>
+              <div class="mt-3 space-y-1.5 text-[13px] text-[#424245]">
+                <div><span class="text-[#86868B]">支持平台：</span>{client.platforms}</div>
+                <div><span class="text-[#86868B]">协议内核：</span>{client.protocols}</div>
+                <div><span class="text-[#86868B]">推荐版本：</span><span class="font-mono tabular-nums text-[#1D1D1F]">{client.version}</span></div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-[#E5E5EA] flex items-center justify-between text-[12px]">
+              <a href={client.downloadUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" class="text-[#424245] hover:text-[#1D1D1F] font-medium">官方下载地址</a>
+              <a href={`/clients/${client.id}`} class="text-[#0071E3] font-medium hover:underline">查看配置百科</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

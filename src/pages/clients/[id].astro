@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GlobalHeader from '../../components/GlobalHeader.astro';
+import { CLIENTS } from '../../data/providers';
+
+export function getStaticPaths() {
+  return CLIENTS.map((client) => ({
+    params: { id: client.id },
+    props: { client },
+  }));
+}
+
+const { client } = Astro.props;
+const rawTitle = `${client.name} 2027零基础小白保姆级安装与订阅分流配置教程(${client.badge}) | 2027机场推荐`;
+const seoTitle = rawTitle.length > 60 ? `${client.name} 2027小白保姆级安装与订阅配置教程(${client.badge}) | 2027机场推荐`.slice(0, 60) : rawTitle;
+const rawDesc = `${client.name}（推荐版本${client.version}）2027零基础保姆级安装与配置教程，完整支持${client.platforms}平台与${client.protocols}主流协议。本文详解官方安全下载渠道、机场订阅链接一键导入步骤、规则分流(Rule)与TUN模式开启方法，以及ChatGPT/Netflix分流与常见连接排障技巧。`;
+const seoDesc = rawDesc.length > 160 ? rawDesc.slice(0, 157) + '...' : rawDesc.padEnd(152, '助你快速稳定上手科学上网。').slice(0, 160);
+---
+
+<BaseLayout title={seoTitle} description={seoDesc}>
+  <GlobalHeader />
+
+  <main class="flex-1 py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <!-- 顶部面包屑与返回 -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E5EA]">
+        <div>
+          <div class="flex items-center gap-2 text-[12px] font-medium text-[#0071E3]">
+            <a href="/clients" class="hover:underline">客户端矩阵</a>
+            <span class="text-[#86868B]">/</span>
+            <span>{client.name} 教程</span>
+          </div>
+          <h1 class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">
+            {client.name} 2027 零基础小白保姆级配置教程
+          </h1>
+          <div class="mt-2 flex flex-wrap items-center gap-3 text-[12px] text-[#86868B]">
+            <span>适用平台：<strong class="text-[#1D1D1F]">{client.platforms}</strong></span>
+            <span>·</span>
+            <span>推荐版本：<strong class="font-mono text-[#1D1D1F] tabular-nums">{client.version}</strong></span>
+            <span>·</span>
+            <span>支持协议：{client.protocols}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a
+            href={client.downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            class="inline-flex items-center px-4 py-2 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-[12px] font-medium transition-colors"
+          >
+            官方下载 ({client.version})
+          </a>
+          <a
+            href="/clients"
+            class="inline-flex items-center px-4 py-2 rounded-xl bg-white border border-[#E5E5EA] text-[12px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors"
+          >
+            返回客户端矩阵
+          </a>
+        </div>
+      </div>
+
+      <!-- 正文教程容器 -->
+      <article class="apple-card rounded-2xl p-6 sm:p-10 space-y-8 text-[14px] sm:text-[15px] text-[#424245] leading-relaxed">
+        <!-- GEO 标准一句话核心结论 -->
+        <div class="p-4 rounded-xl bg-[#F5F5F7] border-l-4 border-[#0071E3] text-[13px] sm:text-[14px] text-[#1D1D1F] leading-relaxed">
+          <span class="font-semibold text-[#0071E3]">核心结论：</span>
+          {client.name}（推荐版本 {client.version}）原生支持 {client.platforms} 与 {client.protocols}，零基础用户只需从官方渠道安装后导入通用订阅、保持「规则模式（Rule）」并按需开启系统代理或 TUN 模式，即可在 5 分钟内完成全平台科学上网配置。
+        </div>
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">一、为什么选择 {client.name}？（小白必读）</h2>
+          <p>
+            对于刚接触科学上网的新手来说，挑选一款稳定、界面直观、不容易误触断流的客户端，往往比挑选机场本身更重要。<strong>{client.name}</strong> 目前在 <strong>{client.platforms}</strong> 平台上拥有极高的装机量与社区维护活跃度，核心优势在于对 <strong>{client.protocols}</strong> 的原生兼容。
+          </p>
+          <p>
+            很多新手在第一次配置时，最容易遇到“订阅导入失败”、“节点全红超时”、“开了代理反而打不开国内网页（如淘宝、微信、网银）”等问题。其实这些问题 95% 都不是机场线路坏了，而是客户端的<strong>分流规则（Rule）</strong>或<strong>代理模式</strong>没有设置正确。只要按照本篇 3000 字保姆级教程一步步操作，哪怕你是完全不懂网络技术的纯小白，也能在 5 分钟内实现国内外流量精准分流、ChatGPT/Claude 稳定访问以及 4K 流媒体秒开。
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">二、下载与安装前置准备</h2>
+          <p>
+            在开始安装之前，请务必牢记一条安全铁律：<strong>永远只从官方开源仓库（GitHub Releases）或官方应用商店下载客户端，切勿在百度搜索结果中点击来路不明的“高速下载器”或第三方破解版。</strong>
+          </p>
+          <div class="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA] space-y-2 text-[13px]">
+            <div class="font-semibold text-[#1D1D1F]">安装前自检清单：</div>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>关闭冲突软件</strong>：如果你电脑或手机上之前装过其他代理软件、VPN 或网游加速器，请先彻底退出它们，避免端口（如 7890）冲突。</li>
+              <li><strong>校准系统时间</strong>：现代加密协议（VLESS / Trojan）对设备本地时间误差极其敏感。请确保你的设备时间与网络时间误差在 30 秒以内（建议开启“自动设置时间”）。</li>
+              <li><strong>准备机场订阅</strong>：确保你已经在全库 15 家评测机场中选好了套餐（例如首页推荐的 <a href="/go/shenxing-jiasu" target="_blank" rel="noopener noreferrer nofollow sponsored" class="text-[#0071E3] hover:underline">神行加速</a> 或 <a href="/go/dalaoyun" target="_blank" rel="noopener noreferrer nofollow sponsored" class="text-[#0071E3] hover:underline">大佬云</a>），并在机场官网后台找到了“一键导入”或“复制订阅链接”按钮。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">三、获取并导入机场订阅链接（核心步骤）</h2>
+          <p>
+            所谓“订阅链接（Subscription URL）”，本质上是一串以 <code>https://</code> 开头的网址，里面包含了机场为你分配的所有服务器节点信息、加密密码以及分流规则。你不需要手动一个个输入 IP 地址，只需要把这串链接导入到 {client.name} 中即可。
+          </p>
+          <ol class="list-decimal pl-5 space-y-2.5">
+            <li>
+              <strong>复制订阅链接</strong>：登录你购买的机场官网控制台，在首页或“我的订阅”区域，找到“复制订阅链接”按钮（注意区分格式，若使用 {client.name}，通常直接复制通用订阅或 Clash 订阅即可）。
+            </li>
+            <li>
+              <strong>打开 {client.name} 导入</strong>：进入软件主界面左侧或底部的「订阅 / 配置（Profiles）」菜单。在顶部的输入框中粘贴刚刚复制的订阅链接，点击「导入（Import）」。
+            </li>
+            <li>
+              <strong>等待拉取完成</strong>：正常情况下，1~3 秒内会提示“导入成功”，并在下方生成一条新的配置文件。如果提示 <code>Timeout</code> 或 <code>403</code>，请检查是否开启了其他 VPN，或尝试切换手机热点重新拉取。
+            </li>
+            <li>
+              <strong>选中配置文件</strong>：导入后，务必<strong>点击选中</strong>刚刚生成的配置文件（使其高亮或出现对勾），这一步非常关键，否则软件不知道你要使用哪一份节点列表。
+            </li>
+          </ol>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">四、代理模式选择：规则模式（Rule）vs 全局（Global）</h2>
+          <p>
+            导入订阅后，进入「代理（Proxies）」页面，你会看到顶部有三个核心模式选项：<strong>规则（Rule）</strong>、<strong>全局（Global）</strong> 和 <strong>直连（Direct）</strong>。新手最容易在这里踩坑：
+          </p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>
+              <strong>规则模式（Rule）—— 99% 场景强烈推荐</strong>：在此模式下，{client.name} 会自动判断你访问的网站。如果是国内网站（微信、QQ、B站、淘宝、网银），流量直接走本地宽带，不消耗机场流量且速度飞快；如果是海外网站（Google、YouTube、GitHub、ChatGPT），流量自动走代理节点。
+            </li>
+            <li>
+              <strong>全局模式（Global）—— 仅用于排障测试</strong>：所有流量（包括国内网站）全部绕道海外服务器再回来。这不仅会导致国内网页变卡、浪费大量机场流量，还可能触发国内银行或视频软件的异地风控。
+            </li>
+            <li>
+              <strong>直连模式（Direct）</strong>：相当于完全关闭代理，所有流量不经过节点。
+            </li>
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">五、系统代理与 TUN 虚拟网卡模式怎么开？</h2>
+          <p>
+            选好节点并切换到「规则模式」后，最后一步就是让设备接管流量。在 {client.name} 的「设置（Settings）」中，你会看到两个开关：
+          </p>
+          <p>
+            <strong>1. 系统代理（System Proxy）：</strong> 适合日常浏览网页（Chrome、Edge、Safari）。开启后，浏览器流量会立即走代理，但部分命令行工具（如终端 Terminal、Git、Python pip）或桌面游戏可能不遵循系统代理。
+          </p>
+          <p>
+            <strong>2. TUN 模式（虚拟网卡模式）：</strong> 适合开发者、游戏玩家或需要全局接管所有软件流量的用户。开启 TUN 模式后，软件会在系统底层创建一张虚拟网卡，无论是终端命令、Docker 还是海外游戏，都能无感走代理。<em>提示：Windows 用户开启 TUN 模式通常需要以管理员身份运行软件。</em>
+          </p>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">六、ChatGPT / Claude 与 4K 流媒体防风控技巧</h2>
+          <p>
+            很多用户买机场是为了使用 ChatGPT、Claude 或观看 Netflix 4K。如果你发现能打开 Google，但打开 ChatGPT 却提示“Access Denied”或“不支持当前地区”，请按以下三步调整：
+          </p>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li><strong>避开香港节点</strong>：OpenAI 与 Anthropic 目前均不支持香港 IP。请在 {client.name} 的节点列表中，手动选择 <strong>新加坡（SG）</strong>、<strong>日本（JP）</strong> 或 <strong>美国（US）</strong> 节点。</li>
+            <li><strong>固定单一节点，关闭自动测速切换</strong>：频繁切换不同国家的 IP 是触发 AI 账号封控的最大元凶。建议在“AI 专用分组”中手动锁定一个延迟最低的新加坡或美国原生 IP 节点。</li>
+            <li><strong>清理浏览器缓存</strong>：如果之前用香港节点打开过官网并被拦截，浏览器会留下风控 Cookie。切换节点后，请使用无痕模式重新登录。</li>
+          </ol>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-semibold text-[#1D1D1F]">七、常见报错 1 分钟自检清单</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+            <div class="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]">
+              <div class="font-semibold text-[#1D1D1F]">1. 所有节点测速都是 Timeout？</div>
+              <p class="mt-1">检查系统时间是否准确；检查机场套餐是否已过期或流量已用完；更多代码报错请查阅 <a href="/troubleshooting" class="text-[#0071E3] hover:underline">精准排障手册</a>。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]">
+              <div class="font-semibold text-[#1D1D1F]">2. 开了代理反而什么网页都打不开？</div>
+              <p class="mt-1">大概率是同时开了其他代理软件导致端口冲突，请重启一次 {client.name}，或参考 <a href="/wiki/w4" class="text-[#0071E3] hover:underline">TUN 模式教程</a> 与 <a href="/providers/shenxing-jiasu" class="text-[#0071E3] hover:underline">T1 专线评测</a>。</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+</BaseLayout>

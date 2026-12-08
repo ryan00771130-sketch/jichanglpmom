@@ -1,0 +1,28 @@
+---
+import { PROVIDERS } from '../../data/providers';
+
+export function getStaticPaths() {
+  return PROVIDERS.map((provider) => ({
+    params: { id: provider.id },
+    props: { provider },
+  }));
+}
+
+const { provider } = Astro.props;
+const targetUrl = provider.officialUrl || '/';
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`0;url=${targetUrl}`} />
+    <title>正在前往 {provider.name} 官网...</title>
+  </head>
+  <body>
+    <p>正在安全跳转至 <a href={targetUrl} rel="noopener noreferrer nofollow sponsored">{provider.name}</a>...</p>
+    <script is:inline define:vars={{ targetUrl }}>
+      window.location.replace(targetUrl);
+    </script>
+  </body>
+</html>

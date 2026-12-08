@@ -1,0 +1,265 @@
+---
+import { PROVIDERS } from '../data/providers';
+
+const topProvider = PROVIDERS.find((p) => p.isTopBenchmark) || PROVIDERS[0];
+const providersJson = JSON.stringify(PROVIDERS);
+---
+
+<section id="hero-calculator" class="pt-8 pb-10 scroll-mt-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <!-- 上半部分：非对称 Bento 布局 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- 左侧 7 列：基准日期 + 主标题 + 3 格宏观 KPI -->
+      <div class="lg:col-span-7 apple-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#F5F5F7] border border-[#E5E5EA] text-[11px] font-medium text-[#424245]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+            <span>2027.12 实测基准 · 连续 30 天晚高峰监测</span>
+          </div>
+
+          <h1 class="mt-4 text-2xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] leading-[1.15]">
+            2027机场推荐|科学上网与专线机场<br class="hidden sm:block" />
+            客观评测与选型控制台
+          </h1>
+
+          <p class="mt-3 text-[14px] sm:text-[15px] text-[#424245] leading-relaxed max-w-2xl">
+            摒弃主观吹捧，基于真实晚高峰丢包率、IEPL/IPLC 专线覆盖、AI 原生解锁纯净度与每 GB 边际成本，构建可量化的全库决策模型。
+          </p>
+        </div>
+
+        <!-- 3 格宏观 KPI 数据块 -->
+        <div class="mt-7 grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-[#E5E5EA]">
+          <div>
+            <div class="text-[11px] font-medium text-[#86868B]">全库收录节点商</div>
+            <div class="mt-1 text-xl sm:text-2xl font-semibold text-[#1D1D1F] tabular-nums">
+              15 <span class="text-xs font-normal text-[#86868B]">家 / 42档</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-medium text-[#86868B]">T1 专线晚高峰可用率</div>
+            <div class="mt-1 text-xl sm:text-2xl font-semibold text-[#1D1D1F] tabular-nums">
+              99.86<span class="text-sm font-normal text-[#86868B]">%</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-medium text-[#86868B]">全库最低边际单价</div>
+            <div class="mt-1 text-xl sm:text-2xl font-semibold text-[#1D1D1F] tabular-nums">
+              ¥{Math.min(...PROVIDERS.map((p) => p.bestUnitPrice)).toFixed(2)}<span class="text-xs font-normal text-[#86868B]">/GB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧 5 列：#1 全站基准首选高亮卡片 -->
+      <div class="lg:col-span-5 apple-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0071E3]/10 text-[#0071E3] text-[11px] font-semibold">
+              #1 全站基准首选
+            </span>
+            <span class="text-[12px] font-medium text-[#86868B] tabular-nums">
+              综合评分 <strong class="text-[#1D1D1F] font-semibold">{topProvider.score}</strong> / 100
+            </span>
+          </div>
+
+          <div class="mt-4 flex items-baseline justify-between gap-3">
+            <a href={`/providers/${topProvider.id}`} class="text-xl font-semibold text-[#1D1D1F] hover:text-[#0071E3] tracking-tight transition-colors">
+              {topProvider.name}
+            </a>
+            <span class="text-[12px] text-[#86868B] tabular-nums">
+              {topProvider.foundedYear} 年上线 · {topProvider.tier}
+            </span>
+          </div>
+
+          <p class="mt-2 text-[13px] text-[#424245] leading-relaxed">
+            {topProvider.summary}
+          </p>
+
+          <!-- 核心参数网格 -->
+          <div class="mt-4 grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]/80">
+            <div>
+              <div class="text-[10px] text-[#86868B]">入门月付</div>
+              <div class="text-[14px] font-semibold text-[#1D1D1F] tabular-nums">¥{topProvider.entryMonthly}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-[#86868B]">年付月均</div>
+              <div class="text-[14px] font-semibold text-[#1D1D1F] tabular-nums">¥{topProvider.annualMonthly.toFixed(1)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-[#86868B]">最优单价</div>
+              <div class="text-[14px] font-semibold text-[#1D1D1F] tabular-nums">¥{topProvider.bestUnitPrice.toFixed(2)}/GB</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部操作区：优惠码复制 + 直达 -->
+        <div class="mt-5 flex items-center gap-2.5">
+          <button
+            type="button"
+            data-copy-code={topProvider.promoCode}
+            class="flex-1 h-9 px-3.5 rounded-xl bg-[#F5F5F7] hover:bg-[#E5E5EA]/70 border border-[#E5E5EA] text-[12px] font-medium text-[#1D1D1F] flex items-center justify-between transition-colors cursor-pointer"
+          >
+            <span class="text-[#86868B]">优惠码 ({topProvider.promoDiscount})</span>
+            <span class="font-mono font-semibold text-[#0071E3] tabular-nums">{topProvider.promoCode}</span>
+          </button>
+
+          <a
+            href={`/go/${topProvider.id}`}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            class="h-9 px-4 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white text-[12px] font-medium inline-flex items-center justify-center transition-colors shrink-0"
+          >
+            直达官网
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下半部分：横向交互选型测算器 -->
+    <div class="apple-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#E5E5EA]">
+        <div>
+          <h3 class="text-[15px] font-semibold text-[#1D1D1F]">实时选型测算器</h3>
+          <p class="text-[12px] text-[#86868B] mt-0.5">选择您的月度预算、流量需求与协议偏好，实时匹配全库 Top 3 方案</p>
+        </div>
+
+        <!-- 分段控制器组 -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- 预算门槛 -->
+          <div class="flex items-center gap-1 p-1 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]" data-calc-group="budget">
+            <span class="px-2 text-[11px] font-medium text-[#86868B]">预算</span>
+            <button type="button" data-val="all" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white text-[#1D1D1F] shadow-sm">不限</button>
+            <button type="button" data-val="annual10" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#424245] hover:text-[#1D1D1F] tabular-nums">≤¥10(年付)</button>
+            <button type="button" data-val="20" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#424245] hover:text-[#1D1D1F] tabular-nums">≤¥20(月付)</button>
+            <button type="button" data-val="25" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#424245] hover:text-[#1D1D1F] tabular-nums">≤¥25(月付)</button>
+          </div>
+
+          <!-- 流量需求 -->
+          <div class="flex items-center gap-1 p-1 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]" data-calc-group="traffic">
+            <span class="px-2 text-[11px] font-medium text-[#86868B]">流量</span>
+            <button type="button" data-val="all" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white text-[#1D1D1F] shadow-sm">不限</button>
+            <button type="button" data-val="500" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#424245] hover:text-[#1D1D1F] tabular-nums">500G+</button>
+            <button type="button" data-val="1000" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#424245] hover:text-[#1D1D1F] tabular-nums">1T+</button>
+            <button type="button" data-val="unlimited" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#424245] hover:text-[#1D1D1F]">不限时</button>
+          </div>
+
+          <!-- 传输协议 -->
+          <div class="flex items-center gap-1 p-1 rounded-xl bg-[#F5F5F7] border border-[#E5E5EA]" data-calc-group="protocol">
+            <span class="px-2 text-[11px] font-medium text-[#86868B]">协议</span>
+            <button type="button" data-val="all" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white text-[#1D1D1F] shadow-sm">全部</button>
+            <button type="button" data-val="VLESS" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#424245] hover:text-[#1D1D1F]">VLESS</button>
+            <button type="button" data-val="Trojan" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#424245] hover:text-[#1D1D1F]">Trojan</button>
+            <button type="button" data-val="Shadowsocks" class="calc-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#424245] hover:text-[#1D1D1F]">SS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 动态渲染 Top 3 匹配结果卡片 -->
+      <div id="calc-results" class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+        {PROVIDERS.slice(0, 3).map((p) => (
+          <div class="p-4 rounded-xl bg-[#F5F5F7]/70 border border-[#E5E5EA] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-[#0071E3] tabular-nums">#{p.rank} · {p.tier}</span>
+                <span class="text-[11px] text-[#86868B] tabular-nums">{p.score}分</span>
+              </div>
+              <a href={`/providers/${p.id}`} class="mt-1.5 block text-[15px] font-semibold text-[#1D1D1F] hover:text-[#0071E3] transition-colors">{p.name}</a>
+              <div class="mt-1 text-[12px] text-[#424245]">{p.lineLabel}</div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E5E5EA] flex items-center justify-between text-[12px]">
+              <span class="text-[#424245] tabular-nums">入门 <strong class="text-[#1D1D1F]">¥{p.entryMonthly}</strong>/月</span>
+              <button
+                type="button"
+                data-copy-code={p.promoCode}
+                class="text-[#0071E3] hover:underline font-mono font-medium tabular-nums cursor-pointer"
+              >
+                {p.promoCode}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ providersJson }}>
+  (function () {
+    const providers = JSON.parse(providersJson);
+    const state = { budget: 'all', traffic: 'all', protocol: 'all' };
+    const resultsEl = document.getElementById('calc-results');
+
+    function renderResults() {
+      if (!resultsEl) return;
+      const filtered = providers.filter((p) => {
+        if (state.budget === 'annual10' && p.annualMonthly > 10) return false;
+        if (state.budget !== 'all' && state.budget !== 'annual10' && p.entryMonthly > Number(state.budget)) return false;
+        if (state.traffic === 'unlimited' && !p.hasUnlimitedTimePlan) return false;
+        if (state.traffic === '500' && p.maxTrafficGb < 500) return false;
+        if (state.traffic === '1000' && p.maxTrafficGb < 1000) return false;
+        if (state.protocol !== 'all' && !p.protocols.includes(state.protocol)) return false;
+        return true;
+      });
+
+      const top3 = filtered.slice(0, 3);
+      if (top3.length === 0) {
+        resultsEl.innerHTML = `
+          <div class="md:col-span-3 py-8 text-center text-[13px] text-[#86868B]">
+            当前筛选条件下暂无完全匹配的方案，请放宽预算或协议限制。
+          </div>
+        `;
+        return;
+      }
+
+      resultsEl.innerHTML = top3
+        .map(
+          (p) => `
+          <div class="p-4 rounded-xl bg-[#F5F5F7]/70 border border-[#E5E5EA] flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-[#0071E3] tabular-nums">#${p.rank} · ${p.tier}</span>
+                <span class="text-[11px] text-[#86868B] tabular-nums">${p.score}分</span>
+              </div>
+              <a href="/providers/${p.id}" class="mt-1.5 block text-[15px] font-semibold text-[#1D1D1F] hover:text-[#0071E3] transition-colors">${p.name}</a>
+              <div class="mt-1 text-[12px] text-[#424245]">${p.lineLabel}</div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#E5E5EA] flex items-center justify-between text-[12px]">
+              <span class="text-[#424245] tabular-nums">入门 <strong class="text-[#1D1D1F]">¥${p.entryMonthly}</strong>/月</span>
+              <button
+                type="button"
+                data-copy-code="${p.promoCode}"
+                class="text-[#0071E3] hover:underline font-mono font-medium tabular-nums cursor-pointer"
+              >
+                ${p.promoCode}
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    document.querySelectorAll('[data-calc-group]').forEach((group) => {
+      const groupName = group.getAttribute('data-calc-group');
+      const buttons = group.querySelectorAll('.calc-btn');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-val');
+          if (!groupName || !val) return;
+          state[groupName] = val;
+
+          buttons.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('bg-white', isActive);
+            b.classList.toggle('text-[#1D1D1F]', isActive);
+            b.classList.toggle('shadow-sm', isActive);
+            b.classList.toggle('text-[#424245]', !isActive);
+          });
+
+          renderResults();
+        });
+      });
+    });
+  })();
+</script>

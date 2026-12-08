@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GlobalHeader from '../components/GlobalHeader.astro';
+import { WIKI_ARTICLES } from '../data/providers';
+
+const categories = Array.from(new Set(WIKI_ARTICLES.map((a) => a.category)));
+---
+
+<BaseLayout
+  title="2027科学上网干货百科全库(18篇) - IEPL专线协议原理、AI防风控与机场避坑指南"
+  description="2027年科学上网干货百科全库精选18篇实测核验长文，系统拆解IEPL/IPLC专线与普通中转线路差异、VLESS/Trojan/Hysteria2协议底层原理、流量倍率陷阱识别、机场跑路预警信号、ChatGPT/Claude防降智纯净IP分流方案及Netflix原生解锁技巧，零基础也能看懂。"
+>
+  <GlobalHeader />
+
+  <main class="flex-1 py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E5EA]">
+        <div>
+          <div class="text-[12px] font-medium text-[#0071E3]">技术百科 · 协议原理与防坑指南</div>
+          <h1 class="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">
+            干货百科全库 (18 篇)
+          </h1>
+          <p class="mt-2 text-[14px] text-[#424245]">
+            系统梳理 IEPL/IPLC 专线架构、VLESS/Trojan 协议差异、AI 原生解锁与选型避坑模型。
+          </p>
+        </div>
+        <a
+          href="/"
+          class="inline-flex items-center px-4 py-2 rounded-xl bg-white border border-[#E5E5EA] text-[12px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors shrink-0"
+        >
+          返回控制台首页
+        </a>
+      </div>
+
+      <div class="space-y-8">
+        {categories.map((cat) => (
+          <section class="space-y-3">
+            <h2 class="text-[16px] font-semibold text-[#1D1D1F]">{cat}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {WIKI_ARTICLES.filter((a) => a.category === cat).map((art) => (
+                <a
+                  href={`/wiki/${art.id}`}
+                  class="apple-card rounded-2xl p-5 hover:border-[#0071E3]/50 transition-colors flex items-start justify-between gap-4 group"
+                >
+                  <div>
+                    <h3 class="text-[14px] font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors leading-snug">{art.title}</h3>
+                    <p class="mt-1.5 text-[12px] text-[#86868B]">
+                      所属专题：{art.category} · 2027 实测核验
+                    </p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md bg-[#F5F5F7] text-[11px] font-medium text-[#424245] tabular-nums shrink-0">
+                    {art.readTime}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

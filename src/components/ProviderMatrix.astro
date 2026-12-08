@@ -1,0 +1,242 @@
+---
+import { PROVIDERS } from '../data/providers';
+---
+
+<section id="provider-matrix" class="py-10 scroll-mt-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+    <!-- 标题与两排胶囊过滤器 -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#1D1D1F]">
+          全库 15 家实时对比总表
+        </h2>
+        <p class="mt-1 text-[13px] text-[#86868B]">
+          支持按梯队、入门价格、不限时特性与传输协议毫秒级过滤，点击优惠码即可复制
+        </p>
+      </div>
+      <div id="matrix-count" class="text-[12px] font-medium text-[#424245] tabular-nums">
+        当前显示 <strong class="text-[#1D1D1F]">15</strong> / 15 家
+      </div>
+    </div>
+
+    <!-- 两排胶囊过滤器 -->
+    <div class="apple-card rounded-2xl p-4 space-y-3">
+      <!-- 第一排：梯队筛选 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-medium text-[#86868B] w-14 shrink-0">梯队筛选</span>
+        <button type="button" data-filter-tier="all" class="tier-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#0071E3] text-white transition-colors">全部梯队</button>
+        <button type="button" data-filter-tier="T1" class="tier-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F] transition-colors">T1 旗舰专线</button>
+        <button type="button" data-filter-tier="T2" class="tier-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F] transition-colors">T2 均衡主力</button>
+        <button type="button" data-filter-tier="T3" class="tier-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F] transition-colors">T3 性价比备选</button>
+      </div>
+
+      <!-- 第二排：场景与特性细分筛选 -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E5E5EA]/70">
+        <span class="text-[11px] font-medium text-[#86868B] w-14 shrink-0">场景细分</span>
+        <button type="button" data-filter-feature="all" class="feature-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#1D1D1F] text-white transition-colors">全部场景</button>
+        <button type="button" data-filter-feature="annual10" class="feature-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F] transition-colors tabular-nums">年付≤¥10</button>
+        <button type="button" data-filter-feature="under20" class="feature-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F] transition-colors tabular-nums">≤¥20 入门</button>
+        <button type="button" data-filter-feature="unlimited" class="feature-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F] transition-colors">支持不限时</button>
+        <button type="button" data-filter-feature="bigtraffic" class="feature-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F] transition-colors tabular-nums">1TB+ 大流量</button>
+        <button type="button" data-filter-feature="vless" class="feature-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F] transition-colors">VLESS 协议</button>
+        <button type="button" data-filter-feature="trojan" class="feature-pill px-3 py-1 rounded-full text-[12px] font-medium bg-[#F5F5F7] text-[#424245] hover:text-[#1D1D1F] transition-colors">Trojan 协议</button>
+      </div>
+    </div>
+
+    <!-- 20 家实时对比总表 -->
+    <div class="apple-card rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#FAFAFC] border-b border-[#E5E5EA] text-[11px] font-semibold text-[#86868B] uppercase tracking-wider">
+              <th class="py-3.5 px-4 w-14">顺位</th>
+              <th class="py-3.5 px-4">服务商 / 梯队</th>
+              <th class="py-3.5 px-4">专线与协议</th>
+              <th class="py-3.5 px-4 text-right">入门月付</th>
+              <th class="py-3.5 px-4 text-right">年付折合</th>
+              <th class="py-3.5 px-4 text-right">最优单价</th>
+              <th class="py-3.5 px-4 text-right">评分</th>
+              <th class="py-3.5 px-4 text-right">优惠码</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody" class="divide-y divide-[#E5E5EA] text-[13px]">
+            {PROVIDERS.map((p) => (
+              <tr
+                class="matrix-row hover:bg-[#F5F5F7]/60 transition-colors"
+                data-id={p.id}
+                data-tier={p.tier}
+                data-price={p.entryMonthly}
+                data-annual={p.annualMonthly}
+                data-line={p.lineType}
+                data-max-traffic={p.maxTrafficGb}
+                data-unlimited={String(p.hasUnlimitedTimePlan)}
+                data-protocols={p.protocols.join(',')}
+                data-search={`${p.name} ${p.lineLabel} ${p.protocols.join(' ')} ${p.promoCode} ${p.tags.join(' ')}`.toLowerCase()}
+              >
+                <td class="py-3.5 px-4 font-semibold text-[#1D1D1F] tabular-nums">#{p.rank}</td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-2">
+                    <a
+                      href={`/providers/${p.id}`}
+                      class="font-semibold text-[#1D1D1F] hover:text-[#0071E3] transition-colors"
+                    >
+                      {p.name}
+                    </a>
+                    <a
+                      href={`/go/${p.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow sponsored"
+                      class="text-[11px] text-[#0071E3] hover:underline"
+                      title="直达官网"
+                    >
+                      直达
+                    </a>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#F5F5F7] text-[#424245] border border-[#E5E5EA]">
+                      {p.tier}
+                    </span>
+                  </div>
+                  <div class="text-[11px] text-[#86868B] mt-0.5 tabular-nums">{p.foundedYear} 年上线</div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="text-[#1D1D1F] font-medium">{p.lineLabel}</div>
+                  <div class="text-[11px] text-[#86868B] mt-0.5">{p.protocols.join(' · ')}</div>
+                </td>
+                <td class="py-3.5 px-4 text-right font-semibold text-[#1D1D1F] tabular-nums">¥{p.entryMonthly}</td>
+                <td class="py-3.5 px-4 text-right text-[#424245] tabular-nums">¥{p.annualMonthly.toFixed(1)}</td>
+                <td class="py-3.5 px-4 text-right text-[#424245] tabular-nums">¥{p.bestUnitPrice.toFixed(2)}/GB</td>
+                <td class="py-3.5 px-4 text-right font-semibold text-[#1D1D1F] tabular-nums">{p.score.toFixed(1)}</td>
+                <td class="py-3.5 px-4 text-right">
+                  <button
+                    type="button"
+                    data-copy-code={p.promoCode}
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F5F5F7] hover:bg-[#0071E3]/10 hover:text-[#0071E3] border border-[#E5E5EA] text-[11px] font-mono font-semibold text-[#1D1D1F] tabular-nums transition-colors cursor-pointer"
+                    title={`点击复制优惠码 ${p.promoCode}`}
+                  >
+                    {p.promoCode}
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div id="matrix-empty" class="hidden py-10 px-4 text-center space-y-3 border-t border-[#E5E5EA]">
+        <p class="text-[13px] text-[#86868B]">当前梯队与场景组合下暂无完全匹配的机场方案</p>
+        <button
+          id="matrix-reset-btn"
+          type="button"
+          class="px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[12px] font-medium transition-colors cursor-pointer"
+        >
+          重置所有筛选条件
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const rows = Array.from(document.querySelectorAll('.matrix-row'));
+    const countEl = document.getElementById('matrix-count');
+    let activeTier = 'all';
+    let activeFeature = 'all';
+    let activeTopic = null;
+    let searchQuery = '';
+
+    const topicMatchers = {
+      'ai-dev': (row) => ['shenxing-jiasu', 'jilianyun', 'tiziyun', 'yinxingren', 'muguang', 'dalaoyun'].includes(row.getAttribute('data-id')),
+      'annual-96': (row) => Number(row.getAttribute('data-annual') || 99) <= 8.0,
+      'unlimited-backup': (row) => row.getAttribute('data-unlimited') === 'true',
+      'multi-device': () => true,
+      'iplc-direct': (row) => row.getAttribute('data-line') === 'IPLC' || row.getAttribute('data-line') === 'IEPL',
+      'payment-easy': () => true,
+      'big-traffic': (row) => Number(row.getAttribute('data-max-traffic') || 0) >= 1000,
+      'one-x-rate': (row) => ['jilianyun', 'guangsuyun', 'lingdongyun', 'shanyue', 'yinxingren', 'tiziyun', 'muguang', 'langwang'].includes(row.getAttribute('data-id')),
+    };
+
+    function applyFilters() {
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const tier = row.getAttribute('data-tier');
+        const price = Number(row.getAttribute('data-price') || 999);
+        const annual = Number(row.getAttribute('data-annual') || 999);
+        const maxTraffic = Number(row.getAttribute('data-max-traffic') || 0);
+        const unlimited = row.getAttribute('data-unlimited') === 'true';
+        const protocols = row.getAttribute('data-protocols') || '';
+        const searchText = row.getAttribute('data-search') || '';
+
+        let match = true;
+        if (activeTier !== 'all' && tier !== activeTier) match = false;
+        if (activeFeature === 'annual10' && annual > 10) match = false;
+        if (activeFeature === 'under20' && price > 20) match = false;
+        if (activeFeature === 'unlimited' && !unlimited) match = false;
+        if (activeFeature === 'bigtraffic' && maxTraffic < 1000) match = false;
+        if (activeFeature === 'trojan' && !protocols.includes('Trojan')) match = false;
+        if (activeFeature === 'vless' && !protocols.includes('VLESS')) match = false;
+        if (activeTopic && topicMatchers[activeTopic] && !topicMatchers[activeTopic](row)) match = false;
+        if (searchQuery && !searchText.includes(searchQuery)) match = false;
+
+        row.classList.toggle('hidden', !match);
+        if (match) visibleCount++;
+      });
+
+      if (countEl) {
+        countEl.innerHTML = `当前显示 <strong class="text-[#1D1D1F]">${visibleCount}</strong> / ${rows.length} 家`;
+      }
+      const emptyEl = document.getElementById('matrix-empty');
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    document.getElementById('matrix-reset-btn')?.addEventListener('click', () => {
+      activeTier = 'all';
+      activeFeature = 'all';
+      activeTopic = null;
+      searchQuery = '';
+      document.querySelector('[data-filter-tier="all"]')?.click();
+      document.querySelector('[data-filter-feature="all"]')?.click();
+    });
+
+    document.querySelectorAll('[data-filter-tier]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTier = btn.getAttribute('data-filter-tier') || 'all';
+        document.querySelectorAll('.tier-pill').forEach((p) => {
+          const isMe = p === btn;
+          p.classList.toggle('bg-[#0071E3]', isMe);
+          p.classList.toggle('text-white', isMe);
+          p.classList.toggle('bg-[#F5F5F7]', !isMe);
+          p.classList.toggle('text-[#424245]', !isMe);
+        });
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('[data-filter-feature]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFeature = btn.getAttribute('data-filter-feature') || 'all';
+        document.querySelectorAll('.feature-pill').forEach((p) => {
+          const isMe = p === btn;
+          p.classList.toggle('bg-[#1D1D1F]', isMe);
+          p.classList.toggle('text-white', isMe);
+          p.classList.toggle('bg-[#F5F5F7]', !isMe);
+          p.classList.toggle('text-[#424245]', !isMe);
+        });
+        applyFilters();
+      });
+    });
+
+    window.addEventListener('provider-search', (e) => {
+      searchQuery = e.detail?.query || '';
+      applyFilters();
+    });
+
+    window.addEventListener('topic-filter', (e) => {
+      activeTopic = e.detail?.topicId || null;
+      applyFilters();
+      if (window.__showToast && e.detail?.topicTitle) {
+        window.__showToast(`已按专题筛选：${e.detail.topicTitle}`);
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GlobalHeader from '../components/GlobalHeader.astro';
+import ConsoleSubNav from '../components/ConsoleSubNav.astro';
+import InteractiveCalculator from '../components/InteractiveCalculator.astro';
+import ProviderMatrix from '../components/ProviderMatrix.astro';
+import TopSixGrid from '../components/TopSixGrid.astro';
+import SixDimRankings from '../components/SixDimRankings.astro';
+import TopicsAndClients from '../components/TopicsAndClients.astro';
+import WikiAndTiers from '../components/WikiAndTiers.astro';
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '机场罗盘',
+  description: '2027 年科学上网专线机场客观评测与选型控制台，收录全库 15 家主流服务商与 42 档套餐明细。',
+};
+---
+
+<BaseLayout jsonLd={homeJsonLd}>
+  <GlobalHeader />
+  <ConsoleSubNav />
+
+  <main class="flex-1">
+    <InteractiveCalculator />
+    <ProviderMatrix />
+    <TopSixGrid />
+    <SixDimRankings />
+    <TopicsAndClients />
+    <WikiAndTiers />
+  </main>
+</BaseLayout>

@@ -1,0 +1,91 @@
+---
+const anchors = [
+  { id: 'hero-calculator', label: '预算测算' },
+  { id: 'provider-matrix', label: '15家总表' },
+  { id: 'top-six', label: '主推6家' },
+  { id: 'six-dim-rankings', label: '6维榜单' },
+  { id: 'topics-clients', label: '专题与客户端' },
+  { id: 'wiki-tiers', label: '18篇百科' },
+  { id: 'wiki-faq', label: '梯队与FAQ' },
+];
+---
+
+<div class="sticky top-14 z-30 bg-[#FAFAFC]/95 backdrop-blur-sm border-b border-[#E5E5EA]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between gap-4">
+    <!-- 左侧：状态指示灯与控制台标题 -->
+    <div class="flex items-center gap-2 shrink-0">
+      <span class="w-2 h-2 rounded-full bg-[#10B981] shrink-0" title="全库在线基准"></span>
+      <span class="text-[12px] font-medium text-[#424245] tracking-tight">
+        2027 方案决策控制台 <span class="text-[#86868B] mx-1">·</span>
+        <span class="tabular-nums text-[#1D1D1F]">全库15家 / 42档</span>
+      </span>
+    </div>
+
+    <!-- 右侧：7 个页内锚点胶囊 -->
+    <nav
+      id="console-subnav"
+      class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1"
+      aria-label="页内决策锚点"
+    >
+      {anchors.map((item, idx) => (
+        <a
+          href={`#${item.id}`}
+          data-anchor-target={item.id}
+          class:list={[
+            'subnav-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all duration-150',
+            idx === 0
+              ? 'bg-[#0071E3] text-white'
+              : 'text-[#424245] hover:text-[#1D1D1F] hover:bg-[#E5E5EA]/60',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const pills = Array.from(document.querySelectorAll('.subnav-pill'));
+    const targets = pills
+      .map((pill) => {
+        const id = pill.getAttribute('data-anchor-target');
+        const el = id ? document.getElementById(id) : null;
+        return el ? { id, el, pill } : null;
+      })
+      .filter(Boolean);
+
+    if (!targets.length || !('IntersectionObserver' in window)) return;
+
+    function setActive(activeId) {
+      pills.forEach((pill) => {
+        const isMatch = pill.getAttribute('data-anchor-target') === activeId;
+        if (isMatch) {
+          pill.classList.add('bg-[#0071E3]', 'text-white');
+          pill.classList.remove('text-[#424245]', 'hover:text-[#1D1D1F]', 'hover:bg-[#E5E5EA]/60');
+        } else {
+          pill.classList.remove('bg-[#0071E3]', 'text-white');
+          pill.classList.add('text-[#424245]', 'hover:text-[#1D1D1F]', 'hover:bg-[#E5E5EA]/60');
+        }
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActive(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-110px 0px -55% 0px',
+        threshold: [0.1, 0.3, 0.6],
+      }
+    );
+
+    targets.forEach((t) => observer.observe(t.el));
+  })();
+</script>
